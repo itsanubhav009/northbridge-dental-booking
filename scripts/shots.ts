@@ -19,8 +19,21 @@ const HIDE = `
   *, *::before, *::after { caret-color: transparent !important; }
 `
 
+/** page.goto with retries: the live site is fine, but a slow connection shouldn't abort a run. */
+async function go(page: Page, url: string) {
+  for (let attempt = 1; ; attempt++) {
+    try {
+      await page.goto(url, { waitUntil: "domcontentloaded", timeout: 60_000 })
+      return
+    } catch (e) {
+      if (attempt >= 3) throw e
+      console.log(`  … retrying ${url}`)
+    }
+  }
+}
+
 async function prep(page: Page, opts: { scroll?: boolean } = {}) {
-  await page.waitForLoadState("networkidle")
+  await page.waitForLoadState("networkidle", { timeout: 60_000 }).catch(() => {})
   await page.addStyleTag({ content: HIDE })
   await page.evaluate(() => document.fonts.ready)
   if (opts.scroll !== false) {
@@ -84,20 +97,20 @@ async function desktop(browser: Browser) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, deviceScaleFactor: 2, reducedMotion: "reduce" })
   const page = await ctx.newPage()
 
-  await page.goto(BASE + "/")
+  await go(page, BASE + "/")
   await prep(page)
   await shot(page, "desktop-home")
   await shot(page, "desktop-home-full", true)
 
-  await page.goto(BASE + "/treatments/hygiene-clean")
+  await go(page, BASE + "/treatments/hygiene-clean")
   await prep(page)
   await shot(page, "desktop-treatment-detail")
 
-  await page.goto(BASE + "/prices")
+  await go(page, BASE + "/prices")
   await prep(page)
   await shot(page, "desktop-prices")
 
-  await page.goto(BASE + "/book")
+  await go(page, BASE + "/book")
   await prep(page, { scroll: false })
   await scrollToFlow(page)
   await shot(page, "desktop-treatment-picker")
@@ -128,22 +141,22 @@ async function desktop(browser: Browser) {
   await prep(page, { scroll: false })
   await shot(page, "desktop-manage")
 
-  await page.goto(BASE + "/admin")
+  await go(page, BASE + "/admin")
   await prep(page, { scroll: false })
   await shot(page, "desktop-admin-calendar")
   await page.getByRole("radio", { name: "Week" }).click()
   await page.waitForTimeout(400)
   await shot(page, "desktop-admin-week")
 
-  await page.goto(BASE + "/admin/bookings")
+  await go(page, BASE + "/admin/bookings")
   await prep(page, { scroll: false })
   await shot(page, "desktop-admin-bookings")
 
-  await page.goto(BASE + "/admin/availability")
+  await go(page, BASE + "/admin/availability")
   await prep(page, { scroll: false })
   await shot(page, "desktop-admin-availability")
 
-  await page.goto(BASE + "/admin/reminders")
+  await go(page, BASE + "/admin/reminders")
   await prep(page, { scroll: false })
   await shot(page, "desktop-admin-reminders")
 
@@ -164,15 +177,15 @@ async function mobile(browser: Browser) {
   })
   const page = await ctx.newPage()
 
-  await page.goto(BASE + "/")
+  await go(page, BASE + "/")
   await prep(page)
   await shot(page, "mobile-home")
 
-  await page.goto(BASE + "/treatments/hygiene-clean")
+  await go(page, BASE + "/treatments/hygiene-clean")
   await prep(page)
   await shot(page, "mobile-treatment-detail")
 
-  await page.goto(BASE + "/")
+  await go(page, BASE + "/")
   await prep(page, { scroll: false })
   await page.getByRole("link", { name: "Book in 60 seconds" }).first().click()
   await page.getByTestId("booking-sheet").waitFor()
@@ -199,7 +212,7 @@ async function mobile(browser: Browser) {
   await page.waitForTimeout(300)
   await shot(page, "mobile-reminder")
 
-  await page.goto(BASE + "/admin")
+  await go(page, BASE + "/admin")
   await prep(page, { scroll: false })
   await shot(page, "mobile-admin-calendar")
 
@@ -219,7 +232,7 @@ async function video(browser: Browser) {
   })
   const page = await ctx.newPage()
   const pause = (ms: number) => page.waitForTimeout(ms)
-  await page.goto(BASE + "/?live=on")
+  await go(page, BASE + "/?live=on")
   await page.addStyleTag({ content: HIDE })
   await pause(1800)
   await page.mouse.wheel(0, 500)
