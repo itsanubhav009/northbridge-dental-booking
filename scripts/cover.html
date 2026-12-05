@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<title>Northbridge cover</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;600;700;800&display=block" rel="stylesheet" />
+<style>
+  :root {
+    --mint: #e8f5f1; --mint-2: #d3ece4; --teal: #0f5257; --teal-9: #0b3d41; --coral: #ff7a59; --ink: #0b2427; --muted: #4c6568;
+  }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 100%; height: 100%; }
+  body {
+    font-family: "Plus Jakarta Sans", system-ui, sans-serif; color: var(--ink); overflow: hidden; position: relative;
+    background:
+      radial-gradient(60% 50% at 88% 8%, rgba(255,255,255,.85), transparent 70%),
+      radial-gradient(50% 45% at 0% 100%, rgba(181,221,209,.9), transparent 70%),
+      var(--mint);
+  }
+  body::before { /* dot grid */
+    content: ""; position: absolute; inset: 0; opacity: .5;
+    background-image: radial-gradient(rgba(15,82,87,.12) 1.2px, transparent 1.3px);
+    background-size: 28px 28px;
+    mask-image: linear-gradient(180deg, #000 0%, transparent 70%);
+  }
+  .brand { display: flex; align-items: center; gap: 16px; }
+  .mark { width: 64px; height: 64px; }
+  .eyebrow { display: inline-flex; align-items: center; gap: 10px; background: #fff; border-radius: 999px; padding: 10px 18px; font-weight: 700; font-size: 18px; color: var(--teal); box-shadow: 0 1px 2px rgba(15,82,87,.06), 0 8px 20px -10px rgba(15,82,87,.25); }
+  .eyebrow i { width: 9px; height: 9px; border-radius: 50%; background: var(--coral); display: block; }
+  h1 { font-weight: 800; letter-spacing: -0.045em; line-height: .95; }
+  .sub { color: var(--muted); font-weight: 500; line-height: 1.35; }
+  .chips { display: flex; flex-wrap: wrap; gap: 10px; }
+  .chip { border: 1.5px solid rgba(15,82,87,.18); border-radius: 10px; padding: 7px 12px; font-weight: 700; font-size: 15px; color: var(--teal-9); background: rgba(255,255,255,.55); }
+  .browser { position: absolute; border-radius: 18px; overflow: hidden; background: #fff;
+    box-shadow: 0 2px 4px rgba(11,61,65,.06), 0 30px 60px -20px rgba(11,61,65,.35), 0 80px 120px -40px rgba(11,61,65,.35); }
+  .bar { height: 46px; display: flex; align-items: center; gap: 8px; padding: 0 18px; background: #f7fbfa; border-bottom: 1px solid #dbe8e5; }
+  .bar b { width: 12px; height: 12px; border-radius: 50%; background: #d3e3df; display: block; }
+  .url { margin-left: 18px; flex: 1; max-width: 520px; height: 28px; border-radius: 8px; background: #fff; border: 1px solid #dbe8e5; display: flex; align-items: center; padding: 0 12px; font-size: 14px; font-weight: 600; color: var(--muted); }
+  .browser img { display: block; width: 100%; }
+  .phone { position: absolute; padding: 12px; border-radius: 58px; background: #0b2427;
+    box-shadow: inset 0 0 0 2px #24474a, 0 40px 80px -30px rgba(11,61,65,.6), 0 18px 30px -18px rgba(11,61,65,.5); }
+  .phone { container-type: inline-size; }
+  .phone .screen { border-radius: 13cqw; overflow: hidden; position: relative; background: #fff; }
+  .phone .screen img { display: block; width: 100%; }
+  .phone .status { height: 12.5cqw; display: flex; align-items: center; justify-content: space-between; padding: 1.5cqw 8cqw 0 9cqw; font-weight: 700; font-size: 4.2cqw; color: #0b2427; background: #fff; position: relative; }
+  .phone .status .icons { display: flex; gap: 1.6cqw; align-items: center; }
+  .phone .status .icons i { display: block; background: #0b2427; border-radius: 1cqw; }
+  .phone .notch { position: absolute; top: 2.6cqw; left: 50%; transform: translateX(-50%); width: 30cqw; height: 8cqw; border-radius: 6cqw; background: #0b2427; z-index: 2; }
+  .foot { position: absolute; font-weight: 700; color: var(--teal); font-size: 18px; letter-spacing: .02em; }
+  .dark body, body.dark { background: radial-gradient(70% 60% at 80% 0%, #146469, transparent 70%), linear-gradient(160deg, #0f5257, #0b2427); color: #fff; }
+</style>
+</head>
+<body>
+<script>
+const q = new URLSearchParams(location.search)
+const mode = q.get("mode") || "cover"
+const S = (n) => `../screenshots/${n}.png`
+const mark = `<svg class="mark" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#0f5257"/><path d="M10 28.5V19c0-5.8 4.5-10 10-10s10 4.2 10 10v9.5" fill="none" stroke="#e8f5f1" stroke-width="3.2" stroke-linecap="round"/><path d="M15.5 28.5v-6.2a4.5 4.5 0 0 1 9 0v6.2" fill="none" stroke="#ff7a59" stroke-width="3.2" stroke-linecap="round"/></svg>`
+const browser = (img, style, url = "northbridge-dental-booking.vercel.app") =>
+  `<div class="browser" style="${style}"><div class="bar"><b></b><b></b><b></b><div class="url">${url}</div></div><img src="${S(img)}"></div>`
+const status = `<div class="status"><span>9:41</span><span class="icons"><i style="width:4.6cqw;height:2.8cqw;border-radius:.6cqw;opacity:.9"></i><i style="width:3.6cqw;height:2.8cqw;opacity:.9;clip-path:polygon(50% 0,100% 40%,85% 100%,15% 100%,0 40%)"></i><i style="width:6.6cqw;height:3.2cqw;border-radius:1cqw"></i></span></div>`
+const phone = (img, style) => `<div class="phone" style="${style}"><div class="screen"><div class="notch"></div>${status}<img src="${S(img)}"></div></div>`
+const stack = ["Next.js 16", "shadcn/ui", "Vaul", "react-day-picker", "Twilio", "Resend"]
+const chips = (size = 15) => `<div class="chips">${stack.map((s) => `<span class="chip" style="font-size:${size}px">${s}</span>`).join("")}</div>`
+let html = ""
+
+if (mode === "cover") {
+  html = `
+  <div style="position:absolute;left:96px;top:92px;width:900px">
+    <div class="brand">${mark}<span class="eyebrow"><i></i>Dental booking website</span></div>
+    <h1 style="font-size:112px;margin-top:34px">Northbridge</h1>
+    <p class="sub" style="font-size:31px;margin-top:22px;max-width:820px">Patients book a real dentist slot in about a minute. Live availability, upfront prices, SMS and WhatsApp reminders.</p>
+  </div>
+  ${browser("desktop-home", "left:96px;top:520px;width:1160px")}
+  ${phone("mobile-slot-picker", "left:1150px;top:300px;width:356px")}
+  <div class="foot" style="right:96px;top:104px">booleanworks.com</div>`
+} else if (mode === "fiverr" || mode === "og") {
+  const W = mode === "og" ? 1200 : 1280, H = mode === "og" ? 630 : 769
+  html = `
+  <div style="position:absolute;left:60px;top:${mode === "og" ? 58 : 70}px;width:${mode === "og" ? 470 : 520}px">
+    <div class="brand">${mark.replace('class="mark"', 'class="mark" style="width:48px;height:48px"')}<span class="eyebrow" style="font-size:15px;padding:8px 14px"><i></i>Dental booking website</span></div>
+    <h1 style="font-size:${mode === "og" ? 76 : 86}px;margin-top:24px">Northbridge</h1>
+    <p class="sub" style="font-size:${mode === "og" ? 22 : 24}px;margin-top:16px">Book a dentist in 60 seconds. Live slots, upfront prices, text and WhatsApp reminders.</p>
+    <div style="margin-top:26px">${chips(13)}</div>
+  </div>
+  ${browser("desktop-slot-picker", `left:${mode === "og" ? 560 : 610}px;top:${mode === "og" ? 70 : 96}px;width:${mode === "og" ? 780 : 860}px`)}
+  ${phone("mobile-confirmation", `left:${mode === "og" ? 500 : 540}px;top:${mode === "og" ? 210 : 250}px;width:${mode === "og" ? 210 : 250}px;padding:8px;border-radius:40px`)}
+  `
+} else if (mode === "dribbble") {
+  document.body.classList.add("dark")
+  html = `
+  <div style="position:absolute;inset:0;background-image:radial-gradient(rgba(232,245,241,.08) 1.2px,transparent 1.3px);background-size:28px 28px"></div>
+  <div style="position:absolute;left:50%;top:50%;width:1080px;height:940px;overflow:hidden;border-radius:30px;background:#fff;transform:translate(-50%,-44%) perspective(2600px) rotateX(9deg) rotateZ(-4deg);box-shadow:0 60px 120px -30px rgba(0,0,0,.55),0 20px 40px -20px rgba(0,0,0,.4)">
+    <img src="${S("detail-slot-picker")}" style="width:100%;display:block">
+    <div style="position:absolute;inset:auto 0 0 0;height:160px;background:linear-gradient(transparent,#fff)"></div>
+  </div>
+  <div style="position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:14px;color:#e8f5f1;font-weight:700;font-size:22px">${mark.replace('class="mark"', 'class="mark" style="width:44px;height:44px"')} Northbridge · live slot picker</div>`
+} else if (mode === "frame") {
+  const kind = q.get("kind") || "desktop"
+  html = `
+  <div style="position:absolute;left:96px;top:84px;width:1300px">
+    <div class="brand">${mark.replace('class="mark"', 'class="mark" style="width:44px;height:44px"')}<span style="font-weight:800;font-size:22px;letter-spacing:-.02em">Northbridge</span></div>
+    <h1 style="font-size:64px;margin-top:26px;letter-spacing:-.035em">${q.get("title")}</h1>
+    <p class="sub" style="font-size:26px;margin-top:14px">${q.get("sub")}</p>
+  </div>
+  ${kind === "desktop" ? browser(q.get("shot"), "left:96px;top:360px;width:1408px") : phone(q.get("shot"), "left:610px;top:330px;width:380px")}`
+} else if (mode === "phones") {
+  const shots = (q.get("shots") || "").split(",")
+  html = `
+  <div style="position:absolute;left:96px;top:84px;width:1300px">
+    <div class="brand">${mark.replace('class="mark"', 'class="mark" style="width:44px;height:44px"')}<span style="font-weight:800;font-size:22px;letter-spacing:-.02em">Northbridge</span></div>
+    <h1 style="font-size:64px;margin-top:26px;letter-spacing:-.035em">${q.get("title")}</h1>
+    <p class="sub" style="font-size:26px;margin-top:14px">${q.get("sub")}</p>
+  </div>
+  ${shots.map((s, i) => phone(s, `left:${200 + i * 430}px;top:${i === 1 ? 330 : 390}px;width:340px`)).join("")}`
+}
+document.body.insertAdjacentHTML("beforeend", html)
+</script>
+</body>
+</html>
